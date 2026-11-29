@@ -25,10 +25,8 @@ func _on_body_entered(body):
 func _on_body_exited(body):
 	if body.is_in_group("player"):
 		player_in_range = false
-		# УБРАЛИ строку, которая прятала текст. Теперь он исчезнет сам по таймеру.
 
 func _process(delta):
-	# Если игрок рядом, дверь закрыта, он нажал E и текст сейчас не показывается
 	if player_in_range and not is_open and Input.is_action_just_pressed("interact") and not is_showing_message:
 		try_open_door()
 
@@ -42,20 +40,19 @@ func try_open_door():
 		show_message()
 
 func show_message():
-	is_showing_message = true # Блокируем повторное нажатие, пока идет анимация
+	is_showing_message = true
 	message_label.text = "Дверь заперта, нужен ключ"
 	
-	# Если текст уже был виден (например, игрок успел нажать дважды), сбрасываем прозрачность
+	
 	message_label.modulate.a = 0.0 
 	
 	var tween = create_tween()
-	tween.tween_property(message_label, "modulate:a", 1.0, 0.2) # Появление
-	tween.tween_interval(1.5)                                  # Ожидание
-	tween.tween_property(message_label, "modulate:a", 0.0, 0.5) # Исчезновение
+	tween.tween_property(message_label, "modulate:a", 1.0, 0.2) 
+	tween.tween_interval(1.5)                                  
+	tween.tween_property(message_label, "modulate:a", 0.0, 0.5) 
 	
-	# Ждем, пока анимация закончится (0.2 + 1.5 + 0.5 = 2.2 сек)
 	await tween.finished
-	is_showing_message = false # Разрешаем показывать текст снова
+	is_showing_message = false 
 
 func open_door():
 	is_open = true

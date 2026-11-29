@@ -7,7 +7,7 @@
 size = Vector2(172, 236)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xcwab"]
-size = Vector2(146, 212)
+size = Vector2(848, 212)
 
 [node name="door" type="Area2D" unique_id=226379461]
 script = ExtResource("1_i7qj5")
@@ -24,7 +24,7 @@ shape = SubResource("RectangleShape2D_52ak3")
 [node name="DoorBlock" type="StaticBody2D" parent="." unique_id=267550133]
 
 [node name="BlockShape" type="CollisionShape2D" parent="DoorBlock" unique_id=1415055627]
-position = Vector2(387, 150)
+position = Vector2(720, 150)
 shape = SubResource("RectangleShape2D_xcwab")
 
 [node name="MessageLabel" type="Label" parent="." unique_id=2114371885]

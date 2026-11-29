@@ -141,7 +141,10 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=1170998838]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52ak3"]
+size = Vector2(139.05896, 179.06221)
+
+[node name="Player" type="CharacterBody2D" unique_id=1170998838 groups=["player"]]
 scale = Vector2(0.5249572, 0.5249572)
 script = ExtResource("1_hjaqi")
 
@@ -149,5 +152,12 @@ script = ExtResource("1_hjaqi")
 position = Vector2(162.00565, 168.64984)
 scale = Vector2(0.7325251, 0.7325251)
 sprite_frames = SubResource("SpriteFrames_4flbx")
-animation = &"Front"
+animation = &"Down"
 autoplay = "Up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1590324780]
+position = Vector2(162.87042, 179.06221)
+shape = SubResource("RectangleShape2D_52ak3")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=60755276]
+position = Vector2(177.1573, 139.05894)

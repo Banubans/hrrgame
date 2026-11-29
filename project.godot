@@ -11,18 +11,22 @@ config_version=5
 [application]
 
 config/name="Sorry, Little One"
-run/main_scene="uid://1pxup1qk244y"
+run/main_scene="uid://c381sujkdpmgn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-GameState="*uid://dwvr6t4y6e6jo"
+GameState="*uid://br2fl6vbelekc"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+player=""
 
 [input]
 
