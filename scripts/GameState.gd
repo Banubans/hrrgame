@@ -1,3 +1,3 @@
 extends Node
 
-var has_key = false
+var has_key: bool = false

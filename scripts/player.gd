@@ -18,7 +18,7 @@ func _physics_process(delta: float) -> void:
 		down_move()
 	elif Input.is_action_pressed("left"):
 		left_move()
-	elif Input.is_action_pressed("rigth"):
+	elif Input.is_action_pressed("right"):
 		right_move()
 	else:
 		idle()
