@@ -144,11 +144,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52ak3"]
 size = Vector2(139.05896, 179.06221)
 
-[node name="Player" type="CharacterBody2D" unique_id=1170998838]
+[node name="Player" type="CharacterBody2D" unique_id=1170998838 groups=["player"]]
 scale = Vector2(0.5249572, 0.5249572)
 script = ExtResource("1_hjaqi")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551296922 groups=["player"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551296922]
 position = Vector2(162.00565, 168.64984)
 scale = Vector2(0.7325251, 0.7325251)
 sprite_frames = SubResource("SpriteFrames_4flbx")

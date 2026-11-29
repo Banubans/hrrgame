@@ -24,6 +24,10 @@ GameState="*uid://br2fl6vbelekc"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+player=""
+
 [input]
 
 up={
