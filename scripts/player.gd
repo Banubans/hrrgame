@@ -41,6 +41,7 @@ func left_move():
 	anim.play("Front")
 	velocity.x = -speed
 	velocity.y = 0
+	idle_dir = LEFT
 	
 func right_move():
 	anim.flip_h = false
@@ -59,8 +60,8 @@ func idle():
 			UP:
 				anim.play("Idle_up")
 			LEFT:
-				anim.flip_h = true
+				anim.flip_h = false
 				anim.play("Idle_front")
 			RIGHT:
-				anim.flip_h = false
+				anim.flip_h = true
 				anim.play("Idle_front")
