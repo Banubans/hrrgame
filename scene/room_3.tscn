@@ -5,23 +5,24 @@
 [ext_resource type="PackedScene" uid="uid://bkahrwva8wbhe" path="res://scene/key.tscn" id="2_vnna8"]
 [ext_resource type="Texture2D" uid="uid://djxr21o0vvlxx" path="res://loc2.png" id="3_vnna8"]
 [ext_resource type="Texture2D" uid="uid://bbp6rcjpuej3d" path="res://loc1.png" id="4_elylu"]
+[ext_resource type="PackedScene" uid="uid://ek2g7ijdm8c8" path="res://scene/4 handed/4_handed.tscn" id="6_vnna8"]
 
-[node name="room3" type="Node2D" unique_id=1184106167 groups=["player"]]
+[node name="room3" type="Node2D" unique_id=1184106167]
 position = Vector2(616, 454)
 
 [node name="Key" parent="." unique_id=1508791022 instance=ExtResource("2_vnna8")]
 
-[node name="player" parent="." unique_id=1326456462 groups=["player"] instance=ExtResource("1_fvwda")]
+[node name="player" parent="." unique_id=1326456462 instance=ExtResource("1_fvwda")]
 position = Vector2(12, 995)
 
 [node name="door" parent="." unique_id=226379461 instance=ExtResource("2_v8ksl")]
 z_index = -1
 z_as_relative = false
-position = Vector2(-621, -521)
+position = Vector2(-634, -521)
 
 [node name="loc2" type="Sprite2D" parent="." unique_id=788377218]
 z_index = -2
-position = Vector2(44, -21)
+position = Vector2(25, -17)
 texture = ExtResource("3_vnna8")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="loc2" unique_id=1167479120]
@@ -32,14 +33,47 @@ polygon = PackedVector2Array(48, 339, 368, 339, 362, -252, -179, -252, -182, -38
 
 [node name="loc1" type="Sprite2D" parent="." unique_id=1654078151]
 z_index = -2
-position = Vector2(6, 944)
+position = Vector2(-1, 931)
 scale = Vector2(1.2425596, 1.3320313)
 texture = ExtResource("4_elylu")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="loc1" unique_id=1101083835]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="loc1/StaticBody2D" unique_id=499608645]
-polygon = PackedVector2Array(48.287415, 308.5514, 46.677856, 259.75366, 46.677856, 234.22876, 577.83954, 233.47803, 577.83954, -195.94135, 40.239502, -195.94135, 40.239502, -332.57477, 678.4383, -328.07037, 660.733, 353.59534, 60.359314, 348.3402)
+polygon = PackedVector2Array(48.287415, 308.5514, 46.677856, 259.75366, 46.677856, 234.22876, 577.83954, 233.47803, 577.83954, -195.94135, 100.598816, -206.4516, 40.239502, -332.57477, 678.4383, -328.07037, 660.733, 353.59534, 60.359314, 348.3402)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="loc1/StaticBody2D" unique_id=1674446642]
-polygon = PackedVector2Array(-40.239532, 320.5631, -40.239532, 237.23169, -583.4731, 237.23169, -584.27783, -207.95306, -53.92096, -207.95306, -43.45868, -200.44574, -31.38684, -192.93842, -30.582031, -304.7976, -649.4659, -316.8094, -647.0515, 273.26685, -652.68506, 320.5631)
+polygon = PackedVector2Array(-40.239532, 320.5631, -40.239532, 237.23169, -583.4731, 237.23169, -584.27783, -207.95306, -106.23233, -210.20526, -568.9868, -202.69794, -47.482635, -268.76245, -55.53055, -309.302, -649.4659, -316.8094, -647.0515, 273.26685, -652.68506, 320.5631)
+
+[node name="4 handed" parent="." unique_id=2062433651 instance=ExtResource("6_vnna8")]
+position = Vector2(-117, 833)
+
+[node name="GameOverUI" type="CanvasLayer" parent="." unique_id=587084221 groups=["game_over"]]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOverUI" unique_id=1628965579]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="GameOverUI" unique_id=145767787]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.5
+offset_top = -11.5
+offset_right = 132.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9647059, 0.06666667, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "YOUR SUFFERING HAS COME TO AN END"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=99086334]
+color = Color(0.12005126, 0.12005126, 0.12005126, 1)
