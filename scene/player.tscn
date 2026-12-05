@@ -157,6 +157,7 @@ animation = &"Front"
 autoplay = "Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1590324780]
+visible = false
 position = Vector2(162.87042, 179.06221)
 shape = SubResource("RectangleShape2D_52ak3")
 

@@ -5,7 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://bkahrwva8wbhe" path="res://scene/key.tscn" id="2_vnna8"]
 [ext_resource type="Texture2D" uid="uid://djxr21o0vvlxx" path="res://loc2.png" id="3_vnna8"]
 [ext_resource type="Texture2D" uid="uid://bbp6rcjpuej3d" path="res://loc1.png" id="4_elylu"]
-[ext_resource type="PackedScene" uid="uid://ek2g7ijdm8c8" path="res://scene/4 handed/4_handed.tscn" id="6_vnna8"]
+[ext_resource type="PackedScene" uid="uid://ek2g7ijdm8c8" path="res://scene/monster.tscn" id="6_vnna8"]
+[ext_resource type="Script" uid="uid://bkuu1vor5x6kf" path="res://scripts/spawn_trigger.gd" id="7_elylu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vnna8"]
+size = Vector2(1431, 49)
 
 [node name="room3" type="Node2D" unique_id=1184106167]
 position = Vector2(616, 454)
@@ -13,7 +17,7 @@ position = Vector2(616, 454)
 [node name="Key" parent="." unique_id=1508791022 instance=ExtResource("2_vnna8")]
 
 [node name="player" parent="." unique_id=1326456462 instance=ExtResource("1_fvwda")]
-position = Vector2(12, 995)
+position = Vector2(-65, 1216)
 
 [node name="door" parent="." unique_id=226379461 instance=ExtResource("2_v8ksl")]
 z_index = -1
@@ -33,7 +37,7 @@ polygon = PackedVector2Array(48, 339, 368, 339, 362, -252, -179, -252, -182, -38
 
 [node name="loc1" type="Sprite2D" parent="." unique_id=1654078151]
 z_index = -2
-position = Vector2(-1, 931)
+position = Vector2(24, 936)
 scale = Vector2(1.2425596, 1.3320313)
 texture = ExtResource("4_elylu")
 
@@ -45,8 +49,12 @@ polygon = PackedVector2Array(48.287415, 308.5514, 46.677856, 259.75366, 46.67785
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="loc1/StaticBody2D" unique_id=1674446642]
 polygon = PackedVector2Array(-40.239532, 320.5631, -40.239532, 237.23169, -583.4731, 237.23169, -584.27783, -207.95306, -106.23233, -210.20526, -568.9868, -202.69794, -47.482635, -268.76245, -55.53055, -309.302, -649.4659, -316.8094, -647.0515, 273.26685, -652.68506, 320.5631)
 
-[node name="4 handed" parent="." unique_id=2062433651 instance=ExtResource("6_vnna8")]
-position = Vector2(-117, 833)
+[node name="monster" parent="." unique_id=2062433651 node_paths=PackedStringArray("spawn_points_container", "phantom_points_container") instance=ExtResource("6_vnna8")]
+position = Vector2(-157, 752)
+spawn_points_container = NodePath("../SpawnMonstr")
+phantom_points_container = NodePath("../SpawnPhantoms")
+phantom_speed = 100.0
+scream_cooldown = 45.0
 
 [node name="GameOverUI" type="CanvasLayer" parent="." unique_id=587084221 groups=["game_over"]]
 visible = false
@@ -75,5 +83,70 @@ theme_override_colors/font_color = Color(0.9647059, 0.06666667, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "YOUR SUFFERING HAS COME TO AN END"
 
+[node name="ScareUI" type="CanvasLayer" parent="." unique_id=1878496526 groups=["game_over"]]
+visible = false
+
+[node name="Label" type="Label" parent="ScareUI" unique_id=243315540]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.5
+offset_top = -11.5
+offset_right = 132.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9647059, 0.06666667, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Repent, repent for your sin!"
+
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=99086334]
 color = Color(0.12005126, 0.12005126, 0.12005126, 1)
+
+[node name="SpawnTrigger" type="Area2D" parent="." unique_id=1539130232 node_paths=PackedStringArray("monster", "scare_ui")]
+script = ExtResource("7_elylu")
+monster = NodePath("../monster")
+scare_ui = NodePath("../ScareUI")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnTrigger" unique_id=1712171159]
+position = Vector2(28, 1174)
+shape = SubResource("RectangleShape2D_vnna8")
+
+[node name="SpawnMonstr" type="Node2D" parent="." unique_id=1886643743]
+
+[node name="Marker2D" type="Marker2D" parent="SpawnMonstr" unique_id=335590668]
+position = Vector2(699, 1200)
+
+[node name="Marker2D2" type="Marker2D" parent="SpawnMonstr" unique_id=1004725658]
+position = Vector2(-243, -152)
+
+[node name="Marker2D3" type="Marker2D" parent="SpawnMonstr" unique_id=1191846201]
+position = Vector2(21, 565)
+
+[node name="Marker2D4" type="Marker2D" parent="SpawnMonstr" unique_id=1828152393]
+position = Vector2(25, 1327)
+
+[node name="SpawnPhantoms" type="Node2D" parent="." unique_id=228731620]
+position = Vector2(716, 179)
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPhantoms" unique_id=245637400]
+position = Vector2(-339, -335)
+
+[node name="Marker2D2" type="Marker2D" parent="SpawnPhantoms" unique_id=1801894294]
+position = Vector2(-339, -335)
+
+[node name="Marker2D4" type="Marker2D" parent="SpawnPhantoms" unique_id=346634209]
+position = Vector2(-339, -335)
+
+[node name="Marker2D5" type="Marker2D" parent="SpawnPhantoms" unique_id=2099798112]
+position = Vector2(-1308, 1025)
+
+[node name="Marker2D6" type="Marker2D" parent="SpawnPhantoms" unique_id=317945667]
+position = Vector2(-270, -88)
+
+[node name="Marker2D3" type="Marker2D" parent="SpawnPhantoms" unique_id=1842759741]
+position = Vector2(-935, 111)
+
+[connection signal="body_entered" from="SpawnTrigger" to="SpawnTrigger" method="_on_body_entered"]
