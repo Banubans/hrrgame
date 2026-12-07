@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b2pgmt6n650l7"]
+
+[ext_resource type="Script" uid="uid://di4cbxy1c7v8s" path="res://creak.gd" id="1_p6x12"]
+[ext_resource type="Texture2D" uid="uid://bm3wjuycao8wr" path="res://crack.png" id="2_md0rb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vkqoe"]
+radius = 34.20526
+
+[node name="Creak" type="Area2D" unique_id=1906547231]
+script = ExtResource("1_p6x12")
+
+[node name="CreakZone" type="CollisionShape2D" parent="." unique_id=779375107]
+position = Vector2(-1, 3)
+shape = SubResource("CircleShape2D_vkqoe")
+
+[node name="CreakSound" type="AudioStreamPlayer2D" parent="CreakZone" unique_id=843338838]
+
+[node name="Crack" type="Sprite2D" parent="." unique_id=274742240]
+position = Vector2(2.0000153, -1.2500045)
+scale = Vector2(0.234375, 0.25892863)
+texture = ExtResource("2_md0rb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

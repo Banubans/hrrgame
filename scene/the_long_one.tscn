@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://dlx6e305870wk"]
+
+[ext_resource type="Script" uid="uid://umgdv01v6i77" path="res://scene/TheLongOne/the_long_one.gd" id="1_qky4c"]
+[ext_resource type="Texture2D" uid="uid://dh8nyxlboef6x" path="res://scene/TheLongOne/Longie/A_south.png" id="2_k7dgo"]
+[ext_resource type="Texture2D" uid="uid://ch7dgwjy8dyvk" path="res://scene/TheLongOne/Longie/A_east.png" id="3_lq35j"]
+[ext_resource type="Texture2D" uid="uid://cqt4pmynngq1d" path="res://scene/TheLongOne/Longie/A_north.png" id="4_dxj4x"]
+[ext_resource type="Texture2D" uid="uid://caear46eyro7a" path="res://scene/TheLongOne/Longie/I_south.png" id="5_qfeuf"]
+[ext_resource type="Texture2D" uid="uid://0g51hs2t36ek" path="res://scene/TheLongOne/Longie/I_east.png" id="6_u2lba"]
+[ext_resource type="Texture2D" uid="uid://e4abwxjfb20o" path="res://scene/TheLongOne/Longie/I_north.png" id="7_0n8ww"]
+[ext_resource type="Texture2D" uid="uid://bu8rktpvc5w2b" path="res://scene/TheLongOne/Longie/W_south.png" id="8_3pp1j"]
+[ext_resource type="Texture2D" uid="uid://dmsfc8v1v3yj2" path="res://scene/TheLongOne/Longie/W_east.png" id="9_k03c5"]
+[ext_resource type="Texture2D" uid="uid://ctucd68qinrp8" path="res://scene/TheLongOne/Longie/W_north.png" id="10_he1rf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jsmk6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_k7dgo")
+}],
+"loop": 1,
+"name": &"Dash_Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_lq35j")
+}],
+"loop": 1,
+"name": &"Dash_Side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_dxj4x")
+}],
+"loop": 1,
+"name": &"Dash_Up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_qfeuf")
+}],
+"loop": 1,
+"name": &"Idle_Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_u2lba")
+}],
+"loop": 1,
+"name": &"Idle_Side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_0n8ww")
+}],
+"loop": 1,
+"name": &"Idle_Up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_3pp1j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qfeuf")
+}],
+"loop": 1,
+"name": &"Move_Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_k03c5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_u2lba")
+}],
+"loop": 1,
+"name": &"Move_Side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_he1rf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_0n8ww")
+}],
+"loop": 1,
+"name": &"Move_Up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkqoe"]
+size = Vector2(42.5, 47.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_co6qv"]
+size = Vector2(125, 212)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vkqoe"]
+radius = 446.0045
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_co6qv"]
+radius = 200.0025
+
+[node name="TheLongOne" type="CharacterBody2D" unique_id=1290974878]
+script = ExtResource("1_qky4c")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=717361044]
+path_desired_distance = 10.0
+
+[node name="PathTimer" type="Timer" parent="." unique_id=539662267]
+wait_time = 0.2
+autostart = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1991082296]
+position = Vector2(2.000001, -3)
+scale = Vector2(3.2792969, 3.4101565)
+sprite_frames = SubResource("SpriteFrames_jsmk6")
+animation = &"Move_Down"
+autoplay = "Idle_Down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1709422411]
+position = Vector2(-2.25, -12.75)
+shape = SubResource("RectangleShape2D_vkqoe")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=34412177]
+position = Vector2(108, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1361200639]
+position = Vector2(-107, -11)
+shape = SubResource("RectangleShape2D_co6qv")
+
+[node name="FlickerZone" type="Area2D" parent="." unique_id=118174052]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlickerZone" unique_id=1066255313]
+shape = SubResource("CircleShape2D_vkqoe")
+
+[node name="BlackOutZone" type="Area2D" parent="." unique_id=1234484935]
+position = Vector2(238, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlackOutZone" unique_id=855936202]
+position = Vector2(-240, -16)
+shape = SubResource("CircleShape2D_co6qv")
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
+[connection signal="body_entered" from="FlickerZone" to="." method="_on_flicker_zone_body_entered"]
+[connection signal="body_exited" from="FlickerZone" to="." method="_on_flicker_zone_body_exited"]
+[connection signal="body_entered" from="BlackOutZone" to="." method="_on_black_out_zone_body_entered"]
+[connection signal="body_exited" from="BlackOutZone" to="." method="_on_black_out_zone_body_exited"]
