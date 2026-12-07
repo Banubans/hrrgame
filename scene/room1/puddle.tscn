@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://2mfkoqr4q7qa"]
+
+[ext_resource type="Script" uid="uid://bicdhut1jocy0" path="res://puddle.gd" id="1_fafb2"]
+[ext_resource type="Texture2D" uid="uid://cpyf4u67mpw0o" path="res://scene/room1/room1 sprites/slime-green-goo-messy-blobs-splat-mucus-liquid-blob-dripping-design-elements-139448262 (1)-Photoroom.png" id="2_jdm0l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdm0l"]
+size = Vector2(283, 238)
+
+[node name="Puddle" type="Area2D" unique_id=516230444]
+script = ExtResource("1_fafb2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1355772464]
+z_index = -1
+position = Vector2(11.500006, 4.9999924)
+scale = Vector2(0.35375002, 0.27199998)
+texture = ExtResource("2_jdm0l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=667099642]
+position = Vector2(11.5, 5)
+shape = SubResource("RectangleShape2D_jdm0l")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
