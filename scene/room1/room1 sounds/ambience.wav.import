@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://da027f4o11k8y"
+path="res://.godot/imported/ambience.wav-593190416489f5b6682987eb622c8031.sample"
+
+[deps]
+
+source_file="res://scene/room1/room1 sounds/ambience.wav"
+dest_files=["res://.godot/imported/ambience.wav-593190416489f5b6682987eb622c8031.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

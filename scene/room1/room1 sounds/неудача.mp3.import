@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b6pvm7m6660kc"
+path="res://.godot/imported/неудача.mp3-05f49142b37df520c47ef95579dcddb9.mp3str"
+
+[deps]
+
+source_file="res://scene/room1/room1 sounds/неудача.mp3"
+dest_files=["res://.godot/imported/неудача.mp3-05f49142b37df520c47ef95579dcddb9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

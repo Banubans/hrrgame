@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cacwvov70q50t"]
+
+[ext_resource type="Script" uid="uid://8phg7hr8hvh7" path="res://scene/room1/key_1.gd" id="1_8es5r"]
+[ext_resource type="Texture2D" uid="uid://udiqew87b1i2" path="res://scene/room1/room1 sprites/location/15.png" id="2_8es5r"]
+[ext_resource type="AudioStream" uid="uid://cfypr0kl0cldm" path="res://scene/room1/room1 sounds/взлом.mp3" id="3_ixr1w"]
+[ext_resource type="AudioStream" uid="uid://boaffca3numaq" path="res://scene/room1/room1 sounds/ключнайден.mp3" id="4_ixr1w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(100, 95)
+
+[node name="Key" type="Area2D" unique_id=1508791022]
+z_index = -1
+script = ExtResource("1_8es5r")
+message_text = "Ключ найден. Пора уходить."
+hack_duration = 4.0
+
+[node name="KeySprite" type="Sprite2D" parent="." unique_id=1584464697]
+position = Vector2(178, 56.5)
+scale = Vector2(1.7666668, 0.9417475)
+texture = ExtResource("2_8es5r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=69977003]
+position = Vector2(183, 56.5)
+shape = SubResource("RectangleShape2D_3xd07")
+
+[node name="Label" type="Label" parent="." unique_id=1190716808]
+z_index = 10
+offset_left = 28.0
+offset_top = -39.0
+offset_right = 346.0
+offset_bottom = -16.0
+text = "You’ve found the Key! It’s time to leave."
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1540091985]
+offset_left = 113.0
+offset_top = -39.0
+offset_right = 258.0
+offset_bottom = -12.0
+
+[node name="HackLoopSound" type="AudioStreamPlayer2D" parent="." unique_id=282764641]
+stream = ExtResource("3_ixr1w")
+
+[node name="HackSuccessSound" type="AudioStreamPlayer2D" parent="." unique_id=849885337]
+stream = ExtResource("4_ixr1w")
+volume_db = 10.268

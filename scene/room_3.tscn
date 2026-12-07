@@ -76,4 +76,5 @@ theme_override_font_sizes/font_size = 30
 text = "YOUR SUFFERING HAS COME TO AN END"
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=99086334]
+visible = false
 color = Color(0.12005126, 0.12005126, 0.12005126, 1)

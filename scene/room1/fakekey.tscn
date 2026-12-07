@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dmjhh2gr5f4xl"]
+
+[ext_resource type="Script" uid="uid://d4hppk7wt2o24" path="res://scene/room1/fakekey.gd" id="1_wfjyo"]
+[ext_resource type="AudioStream" uid="uid://cfypr0kl0cldm" path="res://scene/room1/room1 sounds/взлом.mp3" id="2_qk4dj"]
+[ext_resource type="AudioStream" uid="uid://b6pvm7m6660kc" path="res://scene/room1/room1 sounds/неудача.mp3" id="3_ybvh8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(86, 76)
+
+[node name="Area2D" type="Area2D" unique_id=1374240933]
+script = ExtResource("1_wfjyo")
+message_text = "There is no key here."
+hack_duration = 4.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2113773902]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_3xd07")
+
+[node name="Label" type="Label" parent="." unique_id=603651297]
+z_index = 10
+offset_left = -69.0
+offset_top = -84.0
+offset_right = 70.0
+offset_bottom = -61.0
+text = "There is no key here."
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1939985794]
+offset_left = -72.0
+offset_top = -85.0
+offset_right = 73.0
+offset_bottom = -58.0
+
+[node name="HackLoopSound" type="AudioStreamPlayer2D" parent="." unique_id=469130088]
+stream = ExtResource("2_qk4dj")
+
+[node name="HackSuccessSound" type="AudioStreamPlayer2D" parent="." unique_id=956867067]
+stream = ExtResource("3_ybvh8")
