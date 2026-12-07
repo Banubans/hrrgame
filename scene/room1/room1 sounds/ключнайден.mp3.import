@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://boaffca3numaq"
+path="res://.godot/imported/ключнайден.mp3-213c9e46e0147b73c036718351472dbb.mp3str"
+
+[deps]
+
+source_file="res://scene/room1/room1 sounds/ключнайден.mp3"
+dest_files=["res://.godot/imported/ключнайден.mp3-213c9e46e0147b73c036718351472dbb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
