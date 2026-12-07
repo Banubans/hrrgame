@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://ek2g7ijdm8c8"]
+
+[ext_resource type="Script" uid="uid://b2knq3eqstlyo" path="res://scene/4 handed/4_handed.gd" id="1_jwbyv"]
+[ext_resource type="Texture2D" uid="uid://djsv5lqpcvwls" path="res://scene/4 handed/south_m.png" id="2_yajm1"]
+[ext_resource type="Texture2D" uid="uid://b6b8wjjqbgywj" path="res://scene/4 handed/south.png" id="3_sp40g"]
+[ext_resource type="Texture2D" uid="uid://c0xxy2565gb1a" path="res://scene/4 handed/east.png" id="4_k060j"]
+[ext_resource type="Texture2D" uid="uid://cmhhk38bmp8qn" path="res://scene/4 handed/north.png" id="5_a21dl"]
+[ext_resource type="Texture2D" uid="uid://pgt8ovl5xmcf" path="res://scene/4 handed/east_m.png" id="6_5fhv2"]
+[ext_resource type="Texture2D" uid="uid://b8r3q8v0t3h0j" path="res://scene/4 handed/north_m.png" id="7_n2t3j"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vkqoe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yajm1")
+}],
+"loop": 1,
+"name": &"Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_sp40g")
+}],
+"loop": 1,
+"name": &"Idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_k060j")
+}],
+"loop": 1,
+"name": &"Idle_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_a21dl")
+}],
+"loop": 1,
+"name": &"Idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_5fhv2")
+}],
+"loop": 1,
+"name": &"Side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_n2t3j")
+}],
+"loop": 1,
+"name": &"Up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkqoe"]
+size = Vector2(48, 86)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_co6qv"]
+size = Vector2(119.5, 108.5)
+
+[node name="4 handed" type="CharacterBody2D" unique_id=2062433651]
+position = Vector2(-1, -1)
+script = ExtResource("1_jwbyv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1298079303]
+position = Vector2(37, -3)
+scale = Vector2(2.15625, 1.90625)
+sprite_frames = SubResource("SpriteFrames_vkqoe")
+animation = &"Down"
+autoplay = "Down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=726193516]
+position = Vector2(35, 4)
+shape = SubResource("RectangleShape2D_vkqoe")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=206024765]
+position = Vector2(-100, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=311785722]
+position = Vector2(136, -14)
+shape = SubResource("RectangleShape2D_co6qv")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

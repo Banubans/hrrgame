@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://2jb6ahglq5w"]
 
 [ext_resource type="Script" uid="uid://6rdwrx03f1jl" path="res://scripts/player.gd" id="1_hjaqi"]
-[ext_resource type="Texture2D" uid="uid://d2xv8biysvohd" path="res://1643264639_1-abrakadabra-fun-p-pikselnii-pers-1-no-bg-preview (carve.photos).png" id="2_fvtld"]
+[ext_resource type="Texture2D" uid="uid://dufsw5vw4uye6" path="res://1643264639_1-abrakadabra-fun-p-pikselnii-pers-1-no-bg-preview (carve.photos).png" id="2_fvtld"]
 [ext_resource type="Texture2D" uid="uid://cqxrhr0tv6qnu" path="res://Снимок22.PNG" id="3_fvtld"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
@@ -157,7 +157,6 @@ animation = &"Front"
 autoplay = "Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1590324780]
-visible = false
 position = Vector2(162.87042, 179.06221)
 shape = SubResource("RectangleShape2D_52ak3")
 
