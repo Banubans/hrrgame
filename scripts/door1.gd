@@ -2,7 +2,7 @@ extends Area2D
 
 @export var move_offset = Vector2(0, -64)
 @export var anim_time = 0.5
-@export_file("*.tscn") var next_level_path: String
+@export_file(".tscn") var next_level_path: String
 
 @export var open_sound: AudioStreamPlayer2D
 @export var locked_sound: AudioStreamPlayer2D

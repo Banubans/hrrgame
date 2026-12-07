@@ -24,6 +24,9 @@
 [ext_resource type="Texture2D" uid="uid://xwtwkxiu8rv3" path="res://scene/room1/room1 sprites/location/object3.png" id="19_lfrr4"]
 [ext_resource type="AudioStream" uid="uid://da027f4o11k8y" path="res://scene/room1/room1 sounds/ambience.wav" id="23_grsfa"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(80.40381, 93.35791)
+
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_hgud4"]
 vertices = PackedVector2Array(-773.3125, -361.6875, -456.10938, -105.57031, -619.10156, -105.57031, -1012.6875, -157.6875, -1012.6875, -394.3125, -858.3125, -374.1875, -401.6875, -361.6875, -179.3125, -413.6875, -166.25, -413.6875, -166.25, -250.21094, -456.10938, -3.5234375, -49.898438, -250.21094, -17.726563, -4.28125, -2135.6875, -173.3125, -2204.0313, -173.3125, -2180.8594, -366.77344, -2047.6172, -366.77344, -619.10156, -3.2421875, -2000.6875, -0.859375, -2000.6875, -141.3125, -1544.3125, -157.6875, -2047.6172, -557.25, -2077.9063, -557.25, -2077.9063, -592.7031, -1839.7734, -592.59375, -1839.7734, -559.71094, -1485.3125, -559.71094, -1485.3125, -500.6875, -1544.3125, -394.3125, -2135.6875, -141.3125, -1079.6875, -500.6875, -1079.6875, -505.46094, -976.46094, -505.46094, -363.0078, -538.6875, -179.3125, -538.6875, -401.6875, -568.3125, -363.0078, -591.89844, -976.46094, -592.1797, -773.3125, -568.3125, -858.3125, -541.8125, -773.3125, -541.8125, -773.3125, -374.1875)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedInt32Array(1, 6, 7, 8, 9, 10), PackedInt32Array(11, 12, 10, 9), PackedInt32Array(0, 6, 1), PackedInt32Array(13, 14, 15, 16), PackedInt32Array(3, 2, 17, 18, 19, 20), PackedInt32Array(21, 22, 23, 24, 25), PackedInt32Array(13, 16, 25, 26, 27, 28, 19, 29), PackedInt32Array(4, 30, 31, 32, 5), PackedInt32Array(33, 34, 7, 6), PackedInt32Array(33, 6, 35, 36), PackedInt32Array(37, 36, 35, 38), PackedInt32Array(32, 37, 38, 39), PackedInt32Array(38, 40, 39), PackedInt32Array(32, 39, 5), PackedInt32Array(5, 41, 0), PackedInt32Array(30, 4, 28, 27), PackedInt32Array(16, 21, 25), PackedInt32Array(28, 20, 19)])
@@ -101,7 +104,6 @@ polygon = PackedVector2Array(-467.13623, -167.21771, -467.13623, -288.88107, -46
 polygon = PackedVector2Array(367.3166, 273.32593, 549.25385, 274.437, 546.7952, 364.9901, 372.72552, 366.1012)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=472946365]
-visible = false
 position = Vector2(397, -148)
 color = Color(0.12005126, 0.12005126, 0.12005126, 1)
 
@@ -167,9 +169,15 @@ scale = Vector2(1.3619148, 1.0428399)
 texture = ExtResource("13_lfrr4")
 
 [node name="Key 1" parent="." unique_id=1508791022 instance=ExtResource("13_g00ao")]
-z_index = 0
+z_index = 5
 position = Vector2(-1841, -255)
 message_text = "You’ve found the Key. It’s time to leave."
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Key 1" unique_id=431132230]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Key 1/StaticBody2D" unique_id=717105718]
+position = Vector2(168, 57)
+shape = SubResource("RectangleShape2D_3xd07")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=544362052]
 position = Vector2(506, 131)
@@ -391,7 +399,7 @@ shape = SubResource("RectangleShape2D_624lt")
 
 [node name="Area2D" parent="NavigationRegion2D/Object (N)15" unique_id=1101570463 instance=ExtResource("14_0kq3s")]
 z_index = 3
-position = Vector2(2.0080185, 2.217865)
+position = Vector2(1.3887777, -16.006552)
 
 [node name="Monster" parent="." unique_id=498312925 instance=ExtResource("17_lwrgg")]
 position = Vector2(-1516, -146)

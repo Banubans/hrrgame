@@ -1,30 +1,30 @@
 [gd_scene format=3 uid="uid://1pw6ljulx2au"]
 
 [ext_resource type="Script" uid="uid://d3ymwms7pp4ak" path="res://scripts/door.gd" id="1_i7qj5"]
-[ext_resource type="Texture2D" uid="uid://dgbdgjfa4m5by" path="res://door.png" id="2_psa10"]
+[ext_resource type="Texture2D" uid="uid://dgbdgjfa4m5by" path="res://door.png" id="2_i7qj5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52ak3"]
-size = Vector2(172, 236)
+size = Vector2(179, 215)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xcwab"]
-size = Vector2(848, 212)
+size = Vector2(269, 187)
 
 [node name="door" type="Area2D" unique_id=226379461]
 script = ExtResource("1_i7qj5")
 
 [node name="DoorSprite" type="Sprite2D" parent="." unique_id=1826446305]
-position = Vector2(386.74997, 181.74998)
-scale = Vector2(0.546029, 0.5712997)
-texture = ExtResource("2_psa10")
+position = Vector2(435, 206.00002)
+scale = Vector2(0.5631769, 0.48375452)
+texture = ExtResource("2_i7qj5")
 
 [node name="TriggerShape" type="CollisionShape2D" parent="." unique_id=998067142]
-position = Vector2(389, 155)
+position = Vector2(434.5, 247.5)
 shape = SubResource("RectangleShape2D_52ak3")
 
 [node name="DoorBlock" type="StaticBody2D" parent="." unique_id=267550133]
 
 [node name="BlockShape" type="CollisionShape2D" parent="DoorBlock" unique_id=1415055627]
-position = Vector2(720, 150)
+position = Vector2(430.5, 137.5)
 shape = SubResource("RectangleShape2D_xcwab")
 
 [node name="MessageLabel" type="Label" parent="." unique_id=2114371885]

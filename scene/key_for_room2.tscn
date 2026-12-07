@@ -8,9 +8,21 @@ size = Vector2(126, 66)
 [node name="Key" type="Area2D" unique_id=1508791022]
 script = ExtResource("1_pvoqu")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=69977003]
-position = Vector2(4, -3)
-shape = SubResource("RectangleShape2D_s1yh6")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=184327286]
+
+[node name="MessageLabel" type="Label" parent="CanvasLayer" unique_id=727695169]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
+offset_right = 453.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 39
+text = "Хм... Похлже на ключ..."
+horizontal_alignment = 1
 
 [node name="HintLabel" type="Label" parent="." unique_id=2045764364]
 visible = false
@@ -21,17 +33,6 @@ offset_right = 116.0
 offset_bottom = -20.0
 text = "[E] Осмотреть"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=184327286]
-
-[node name="MessageLabel" type="Label" parent="CanvasLayer" unique_id=727695169]
-visible = false
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 39
-text = "Хм... Похлже на ключ..."
-horizontal_alignment = 1
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=69977003]
+position = Vector2(4, -3)
+shape = SubResource("RectangleShape2D_s1yh6")

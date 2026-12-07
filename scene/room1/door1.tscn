@@ -12,6 +12,7 @@ size = Vector2(848, 212)
 
 [node name="door" type="Area2D" unique_id=226379461]
 script = ExtResource("1_fnfrq")
+next_level_path = "uid://boue7eib3q0ak"
 
 [node name="DoorSprite" type="Sprite2D" parent="." unique_id=1826446305]
 position = Vector2(382, 184.99998)
