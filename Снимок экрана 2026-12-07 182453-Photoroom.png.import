@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0xxy2565gb1a"
-path="res://.godot/imported/east.png-65dff19b58b272338e0a113861bc5c46.ctex"
+uid="uid://dji4vgyoga5dj"
+path="res://.godot/imported/Снимок экрана 2026-12-07 182453-Photoroom.png-84d37a9c338c5e9546b42a0a0b99174d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scene/4 handed/east.png"
-dest_files=["res://.godot/imported/east.png-65dff19b58b272338e0a113861bc5c46.ctex"]
+source_file="res://Снимок экрана 2026-12-07 182453-Photoroom.png"
+dest_files=["res://.godot/imported/Снимок экрана 2026-12-07 182453-Photoroom.png-84d37a9c338c5e9546b42a0a0b99174d.ctex"]
 
 [params]
 
