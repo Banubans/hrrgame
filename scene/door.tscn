@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://1pw6ljulx2au"]
 
 [ext_resource type="Script" uid="uid://d3ymwms7pp4ak" path="res://scripts/door.gd" id="1_i7qj5"]
-[ext_resource type="Texture2D" uid="uid://dgbdgjfa4m5by" path="res://door.png" id="2_i7qj5"]
+[ext_resource type="Texture2D" uid="uid://c4swtggi4dvuo" path="res://scene/door.png" id="2_i7qj5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52ak3"]
 size = Vector2(179, 215)

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dsiit50md807u"]
+
+[ext_resource type="Script" uid="uid://btk8tcnpdpxi1" path="res://scripts/door_2.gd" id="1_egd5q"]
+[ext_resource type="Texture2D" uid="uid://dr3nvcrfxs7by" path="res://seedream-5_0-flash_Pixel_art_game_asset_an_old_dil-no-bg-preview (carve.photos).png" id="2_egd5q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52ak3"]
+size = Vector2(179, 207)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcwab"]
+size = Vector2(136, 185)
+
+[node name="door" type="Area2D" unique_id=226379461]
+script = ExtResource("1_egd5q")
+next_level_path = "uid://c381sujkdpmgn"
+
+[node name="TriggerShape" type="CollisionShape2D" parent="." unique_id=998067142]
+position = Vector2(385.5, 153.5)
+shape = SubResource("RectangleShape2D_52ak3")
+
+[node name="DoorBlock" type="StaticBody2D" parent="." unique_id=267550133]
+
+[node name="BlockShape" type="CollisionShape2D" parent="DoorBlock" unique_id=1415055627]
+position = Vector2(405, 149.5)
+shape = SubResource("RectangleShape2D_xcwab")
+
+[node name="DoorSprite" type="Sprite2D" parent="." unique_id=430116015]
+position = Vector2(380, 148)
+scale = Vector2(0.2402344, 0.20654295)
+texture = ExtResource("2_egd5q")
+
+[node name="MessageLabel" type="Label" parent="." unique_id=2114371885]
+modulate = Color(1, 1, 1, 0)
+offset_left = 233.0
+offset_top = 141.0
+offset_right = 273.0
+offset_bottom = 175.0
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
