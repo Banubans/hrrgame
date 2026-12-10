@@ -143,26 +143,29 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52ak3"]
-size = Vector2(139.05896, 181.91959)
+size = Vector2(139.05896, 179.06221)
 
 [node name="Player" type="CharacterBody2D" unique_id=1170998838 groups=["player"]]
 scale = Vector2(0.5249572, 0.5249572)
 script = ExtResource("1_hjaqi")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551296922]
+position = Vector2(162.00565, 168.64984)
 scale = Vector2(0.7325251, 0.7325251)
 sprite_frames = SubResource("SpriteFrames_4flbx")
 animation = &"Front"
 autoplay = "Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1590324780]
-position = Vector2(0, 15.715574)
+visible = false
+position = Vector2(162.87042, 179.06221)
 shape = SubResource("RectangleShape2D_52ak3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=60755276]
-rotation = 0.98194665
+position = Vector2(177.1573, 139.05894)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=548417806]
+position = Vector2(213.35074, 209.5409)
 scale = Vector2(9.785516, 7.7478027)
 color = Color(1, 0.77254903, 0.56078434, 1)
 texture = ExtResource("3_fvtld")
