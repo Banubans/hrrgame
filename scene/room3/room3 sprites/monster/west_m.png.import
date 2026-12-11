@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8r3q8v0t3h0j"
-path="res://.godot/imported/north_m.png-cd16c6a551c002fd0e24213ed0402386.ctex"
+uid="uid://dqrbfb42d1smc"
+path="res://.godot/imported/west_m.png-a5bcf013f09e4deb4b56c1d09b2d071c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scene/room3/4 handed/north_m.png"
-dest_files=["res://.godot/imported/north_m.png-cd16c6a551c002fd0e24213ed0402386.ctex"]
+source_file="res://scene/room3/room3 sprites/monster/west_m.png"
+dest_files=["res://.godot/imported/west_m.png-a5bcf013f09e4deb4b56c1d09b2d071c.ctex"]
 
 [params]
 

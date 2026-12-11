@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d1avj08swuaid"
+path="res://.godot/imported/otkritie_dveri.mp3-4281dbb63dd8901ed43baf31f1911569.mp3str"
+
+[deps]
+
+source_file="res://scene/room3/room3 sounds/otkritie_dveri.mp3"
+dest_files=["res://.godot/imported/otkritie_dveri.mp3-4281dbb63dd8901ed43baf31f1911569.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
