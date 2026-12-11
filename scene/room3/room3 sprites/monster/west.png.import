@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2wwwgf566gce"
-path="res://.godot/imported/west.png-38b42c941c92b34b7176e78eaec7f6fe.ctex"
+path="res://.godot/imported/west.png-8d30e054eadf161eae1b75545e093959.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scene/room3/4 handed/west.png"
-dest_files=["res://.godot/imported/west.png-38b42c941c92b34b7176e78eaec7f6fe.ctex"]
+source_file="res://scene/room3/room3 sprites/monster/west.png"
+dest_files=["res://.godot/imported/west.png-8d30e054eadf161eae1b75545e093959.ctex"]
 
 [params]
 

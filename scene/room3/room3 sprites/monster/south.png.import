@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cil6au8an52us"
-path="res://.godot/imported/изображение-Photoroom(1).png-9acc607460e71f46d45bedac9e4dfc60.ctex"
+uid="uid://b6b8wjjqbgywj"
+path="res://.godot/imported/south.png-98628688f373d7043461f0e6d13ee25f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scene/room3/room3 sprites/изображение-Photoroom(1).png"
-dest_files=["res://.godot/imported/изображение-Photoroom(1).png-9acc607460e71f46d45bedac9e4dfc60.ctex"]
+source_file="res://scene/room3/room3 sprites/monster/south.png"
+dest_files=["res://.godot/imported/south.png-98628688f373d7043461f0e6d13ee25f.ctex"]
 
 [params]
 

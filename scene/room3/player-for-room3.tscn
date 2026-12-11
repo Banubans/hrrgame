@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ctmdf04oseu73"]
 
-[ext_resource type="Script" uid="uid://dd1iwm8id2bjx" path="res://scene/room3/player-for-room3.gd" id="1_6w2pv"]
+[ext_resource type="Script" uid="uid://dd1iwm8id2bjx" path="res://scene/room3/scripts/player-for-room3.gd" id="1_6w2pv"]
 [ext_resource type="Texture2D" uid="uid://d2xv8biysvohd" path="res://1643264639_1-abrakadabra-fun-p-pikselnii-pers-1-no-bg-preview (carve.photos).png" id="2_dld22"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]

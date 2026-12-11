@@ -1,27 +1,38 @@
 [gd_scene format=3 uid="uid://c381sujkdpmgn"]
 
-[ext_resource type="Script" uid="uid://bmvj1o1hfb8v8" path="res://scene/room3/room_3.gd" id="1_54kmt"]
+[ext_resource type="Script" uid="uid://bmvj1o1hfb8v8" path="res://scene/room3/scripts/room_3.gd" id="1_54kmt"]
 [ext_resource type="PackedScene" uid="uid://dfeineye4kdjk" path="res://scene/room3/door3.tscn" id="2_hcybl"]
-[ext_resource type="Script" uid="uid://c2gbp6bm48t3y" path="res://scene/room3/door_3.gd" id="3_0re6k"]
+[ext_resource type="Script" uid="uid://c2gbp6bm48t3y" path="res://scene/room3/scripts/door_3.gd" id="3_0re6k"]
 [ext_resource type="PackedScene" uid="uid://ctmdf04oseu73" path="res://scene/room3/player-for-room3.tscn" id="3_54kmt"]
 [ext_resource type="Script" uid="uid://bkuu1vor5x6kf" path="res://scripts/spawn_trigger.gd" id="4_0re6k"]
-[ext_resource type="PackedScene" uid="uid://ek2g7ijdm8c8" path="res://scene/room3/4 handed/4_handed.tscn" id="5_dovcx"]
-[ext_resource type="Script" uid="uid://b2knq3eqstlyo" path="res://scene/room3/4 handed/4_handed.gd" id="6_n7i60"]
+[ext_resource type="AudioStream" uid="uid://d1avj08swuaid" path="res://scene/room3/room3 sounds/otkritie_dveri.mp3" id="4_n7i60"]
+[ext_resource type="AudioStream" uid="uid://dvbyrgsr18odj" path="res://scene/room3/room3 sounds/zvuk-zvona-kljuchej.mp3" id="5_8djkx"]
+[ext_resource type="PackedScene" uid="uid://ek2g7ijdm8c8" path="res://scene/room3/monster.tscn" id="5_dovcx"]
+[ext_resource type="AudioStream" uid="uid://d04qcwepwrao5" path="res://scene/room3/room3 sounds/klyuch_nayden.mp3" id="6_73myd"]
+[ext_resource type="Script" uid="uid://b2knq3eqstlyo" path="res://scene/room3/scripts/monster.gd" id="6_n7i60"]
 [ext_resource type="Texture2D" uid="uid://dlcdoa6qv8dy8" path="res://scene/room3/room3 sprites/images.jpg" id="7_8djkx"]
+[ext_resource type="AudioStream" uid="uid://diqklsbvihn5f" path="res://scene/room3/room3 sounds/gameover.mp3" id="7_ohf1y"]
 [ext_resource type="Texture2D" uid="uid://ckphdtg7h27hi" path="res://scene/room3/room3 sprites/locations/wardrobe.png" id="8_mxn6m"]
 [ext_resource type="Texture2D" uid="uid://cfiv48hxld3wm" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(1).png" id="9_nsge6"]
 [ext_resource type="Texture2D" uid="uid://bqmdri8b0mk2l" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(2).png" id="10_ohf1y"]
 [ext_resource type="Texture2D" uid="uid://capoym42p5pwh" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(4)(1).png" id="11_5rw88"]
+[ext_resource type="AudioStream" uid="uid://by8ntqjbnr4k6" path="res://scene/room3/room3 sounds/breath.mp3" id="11_kykm2"]
 [ext_resource type="Texture2D" uid="uid://ceqhdru6t3aa1" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(5)(1).png" id="12_5lux0"]
+[ext_resource type="AudioStream" uid="uid://c7xm0wm5uau45" path="res://scene/room3/room3 sounds/ScreamAudio.mp3" id="12_5rw88"]
+[ext_resource type="AudioStream" uid="uid://c1crb08ycgejl" path="res://scene/room3/room3 sounds/cry.mp3" id="12_ciocp"]
 [ext_resource type="Texture2D" uid="uid://dcucu6fohkgt8" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(11)(1).png" id="13_dj1vw"]
-[ext_resource type="Script" uid="uid://c6rtcehmxh27o" path="res://scene/room3/search_zone.gd" id="13_hcybl"]
+[ext_resource type="Script" uid="uid://c6rtcehmxh27o" path="res://scene/room3/scripts/search_zone.gd" id="13_hcybl"]
+[ext_resource type="AudioStream" uid="uid://dsv707i6i3qd0" path="res://scene/room3/room3 sounds/growl.mp3" id="13_kghtk"]
 [ext_resource type="Texture2D" uid="uid://bf054hwss77fe" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(6).png" id="14_ptd33"]
+[ext_resource type="AudioStream" uid="uid://cwuu27xhus45d" path="res://scene/room3/room3 sounds/grunt.mp3" id="14_ymrjv"]
 [ext_resource type="Texture2D" uid="uid://b8pjx3tfkgdvo" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(7)(1).png" id="15_kykm2"]
 [ext_resource type="Texture2D" uid="uid://ccfoqli3pgdjt" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(8)(1).png" id="16_ciocp"]
 [ext_resource type="Texture2D" uid="uid://djxr21o0vvlxx" path="res://scene/room3/room3 sprites/locations/loc2.png" id="17_kghtk"]
 [ext_resource type="Texture2D" uid="uid://bbp6rcjpuej3d" path="res://scene/room3/room3 sprites/locations/loc1.png" id="18_ymrjv"]
 [ext_resource type="Texture2D" uid="uid://dd0fgny6vgclr" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(3).png" id="19_ytyyq"]
-[ext_resource type="Texture2D" uid="uid://cil6au8an52us" path="res://scene/room3/room3 sprites/изображение-Photoroom(1).png" id="20_hcybl"]
+[ext_resource type="Texture2D" uid="uid://cil6au8an52us" path="res://scene/room3/room3 sprites/locations/walls.png" id="20_hcybl"]
+[ext_resource type="AudioStream" uid="uid://beepcm2mrflpd" path="res://scene/room3/room3 sounds/ambience.wav" id="23_dovcx"]
+[ext_resource type="AudioStream" uid="uid://cmy3by2kdhfeu" path="res://scene/room3/room3 sounds/neudacha.mp3" id="27_nsge6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vnna8"]
 size = Vector2(1431, 49)
@@ -103,6 +114,12 @@ script = ExtResource("1_54kmt")
 [node name="door3" parent="." unique_id=226379461 instance=ExtResource("2_hcybl")]
 position = Vector2(-656, -506)
 script = ExtResource("3_0re6k")
+open_sfx = ExtResource("4_n7i60")
+locked_sfx = ExtResource("27_nsge6")
+fake_key_sfx = ExtResource("5_8djkx")
+
+[node name="DoorAudio" type="AudioStreamPlayer2D" parent="door3" unique_id=804726015]
+stream = ExtResource("4_n7i60")
 
 [node name="player-for-room3" parent="." unique_id=1170998838 instance=ExtResource("3_54kmt")]
 position = Vector2(35, 1231)
@@ -173,9 +190,21 @@ spawn_points_container = NodePath("../SpawnMonstr")
 phantom_points_container = NodePath("../SpawnPhantoms")
 phantom_speed = 100.0
 phantom_count = 4
-scream_cooldown = 30.0
-slow_multiplier = 0.7
+scream_cooldown = 20.0
+scream_sound_lead = 1.0
+slow_multiplier = 0.6
 invert_duration = 2.0
+growl_sounds = Array[AudioStream]([ExtResource("11_kykm2"), ExtResource("12_ciocp"), ExtResource("13_kghtk"), ExtResource("14_ymrjv")])
+growl_range = 280.0
+growl_stop_margin = 30.0
+
+[node name="CatchAudio" type="AudioStreamPlayer" parent="4 handed" unique_id=2051907151]
+stream = ExtResource("7_ohf1y")
+
+[node name="ScreamAudio" type="AudioStreamPlayer" parent="4 handed" unique_id=1737862259]
+stream = ExtResource("12_5rw88")
+
+[node name="GrowlAudio" type="AudioStreamPlayer" parent="4 handed" unique_id=1600076508]
 
 [node name="SpawnMonstr" type="Node2D" parent="." unique_id=1886643743]
 visible = false
@@ -760,5 +789,16 @@ texture = ExtResource("20_hcybl")
 [node name="CanvasModulate2" type="CanvasModulate" parent="." unique_id=1835880909]
 visible = false
 color = Color(0.078431375, 0.078431375, 0.11764706, 1)
+
+[node name="Ambience" type="AudioStreamPlayer2D" parent="." unique_id=2059094702]
+stream = ExtResource("23_dovcx")
+volume_db = 11.86
+autoplay = true
+
+[node name="KeyFoundAudio" type="AudioStreamPlayer" parent="." unique_id=1805005242]
+stream = ExtResource("6_73myd")
+
+[node name="FailAudio" type="AudioStreamPlayer" parent="." unique_id=1656913636]
+stream = ExtResource("27_nsge6")
 
 [connection signal="body_entered" from="SpawnTrigger" to="SpawnTrigger" method="_on_body_entered"]

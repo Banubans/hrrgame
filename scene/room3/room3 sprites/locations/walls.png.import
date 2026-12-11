@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cc1lsfo0mstg8"
-path="res://.godot/imported/monster.png-995030f271231845d2729d2c1394b2c0.ctex"
+uid="uid://cil6au8an52us"
+path="res://.godot/imported/walls.png-d4f1e804bed0fedc092812b98daf6335.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scene/room3/room3 sprites/monster.png"
-dest_files=["res://.godot/imported/monster.png-995030f271231845d2729d2c1394b2c0.ctex"]
+source_file="res://scene/room3/room3 sprites/locations/walls.png"
+dest_files=["res://.godot/imported/walls.png-d4f1e804bed0fedc092812b98daf6335.ctex"]
 
 [params]
 

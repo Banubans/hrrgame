@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://ek2g7ijdm8c8"]
 
-[ext_resource type="Script" uid="uid://b2knq3eqstlyo" path="res://scene/4 handed/4_handed.gd" id="1_jwbyv"]
-[ext_resource type="Texture2D" uid="uid://djsv5lqpcvwls" path="res://scene/4 handed/south_m.png" id="2_yajm1"]
-[ext_resource type="Texture2D" uid="uid://b6b8wjjqbgywj" path="res://scene/4 handed/south.png" id="3_sp40g"]
-[ext_resource type="Texture2D" uid="uid://c0xxy2565gb1a" path="res://scene/4 handed/east.png" id="4_k060j"]
-[ext_resource type="Texture2D" uid="uid://cmhhk38bmp8qn" path="res://scene/4 handed/north.png" id="5_a21dl"]
-[ext_resource type="Texture2D" uid="uid://pgt8ovl5xmcf" path="res://scene/4 handed/east_m.png" id="6_5fhv2"]
-[ext_resource type="Texture2D" uid="uid://b8r3q8v0t3h0j" path="res://scene/4 handed/north_m.png" id="7_n2t3j"]
+[ext_resource type="Script" uid="uid://b2knq3eqstlyo" path="res://scene/room3/scripts/monster.gd" id="1_jwbyv"]
+[ext_resource type="Texture2D" path="res://scene/4 handed/south_m.png" id="2_yajm1"]
+[ext_resource type="Texture2D" path="res://scene/4 handed/south.png" id="3_sp40g"]
+[ext_resource type="Texture2D" uid="uid://c0xxy2565gb1a" path="res://scene/room3/room3 sprites/monster/east.png" id="4_k060j"]
+[ext_resource type="Texture2D" path="res://scene/4 handed/north.png" id="5_a21dl"]
+[ext_resource type="Texture2D" path="res://scene/4 handed/east_m.png" id="6_5fhv2"]
+[ext_resource type="Texture2D" path="res://scene/4 handed/north_m.png" id="7_n2t3j"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vkqoe"]
 animations = [{

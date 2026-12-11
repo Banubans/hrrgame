@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dsv707i6i3qd0"
+path="res://.godot/imported/growl.mp3-66a34d08e9855e1e09b2b94ccc87ad51.mp3str"
+
+[deps]
+
+source_file="res://scene/room3/room3 sounds/growl.mp3"
+dest_files=["res://.godot/imported/growl.mp3-66a34d08e9855e1e09b2b94ccc87ad51.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
