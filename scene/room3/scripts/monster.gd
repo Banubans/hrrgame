@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var catch_audio: AudioStreamPlayer = get_node_or_null("CatchAudio")
 @onready var scream_audio: AudioStreamPlayer = get_node_or_null("ScreamAudio")
+@onready var growl_audio: AudioStreamPlayer = get_node_or_null("GrowlAudio")
 
 @export var max_speed: float = 80.0
 @export var spawn_points_container: Node2D
@@ -25,7 +26,15 @@ extends CharacterBody2D
 @export var slow_multiplier: float = 0.5
 @export var invert_duration: float = 2.0
 
+# --- Рык по дистанции ---
+@export_group("Audio: Growl")
+@export var growl_sounds: Array[AudioStream] = []
+@export var growl_range: float = 280.0
+@export var growl_stop_margin: float = 30.0
+
 var is_spawned: bool = false
+var is_growling: bool = false
+var last_growl_index: int = -1
 var phantom_timer: float = 2.5
 var scream_timer: float = 2.0
 var active_phantoms: Array[Area2D] = []
@@ -41,6 +50,9 @@ func _ready() -> void:
 	if nav_agent != null:
 		nav_agent.velocity_computed.connect(_on_velocity_computed)
 
+	if growl_audio != null:
+		growl_audio.finished.connect(_on_growl_finished)
+
 	hide_monster()
 
 func hide_monster() -> void:
@@ -54,6 +66,7 @@ func hide_monster() -> void:
 	clear_phantoms()
 	if scream_audio != null:
 		scream_audio.stop()
+	stop_growl()
 	if anim != null:
 		anim.stop()
 
@@ -95,6 +108,7 @@ func _physics_process(delta: float) -> void:
 
 	var player = get_tree().get_first_node_in_group("player") as Node2D
 	if player == null:
+		stop_growl()
 		return
 
 	update_phantoms(delta, player.global_position)
@@ -104,8 +118,10 @@ func _physics_process(delta: float) -> void:
 		spawn_phantoms()
 		phantom_timer = phantom_cooldown
 
-	scream_timer -= delta
 	var distance = global_position.distance_to(player.global_position)
+	update_growl(distance)
+
+	scream_timer -= delta
 	if scream_timer <= 0.0 and distance <= scream_range:
 		trigger_scream(player)
 		scream_timer = scream_cooldown + scream_sound_lead
@@ -124,6 +140,44 @@ func _physics_process(delta: float) -> void:
 			nav_agent.set_velocity(new_velocity)
 		else:
 			_on_velocity_computed(new_velocity)
+
+func update_growl(distance: float) -> void:
+	if not is_growling and distance <= growl_range:
+		is_growling = true
+		if growl_audio != null and not growl_audio.playing:
+			play_random_growl()
+	elif is_growling and distance > growl_range + growl_stop_margin:
+		is_growling = false
+
+func play_random_growl() -> void:
+	if growl_audio == null:
+		return
+
+	var valid_indices: Array[int] = []
+	for i in range(growl_sounds.size()):
+		if growl_sounds[i] != null:
+			valid_indices.append(i)
+
+	if valid_indices.is_empty():
+		return
+
+	if valid_indices.size() > 1 and last_growl_index in valid_indices:
+		valid_indices.erase(last_growl_index)
+
+	var chosen_index: int = valid_indices.pick_random()
+	last_growl_index = chosen_index
+	growl_audio.stream = growl_sounds[chosen_index]
+	growl_audio.pitch_scale = randf_range(0.95, 1.05)
+	growl_audio.play()
+
+func _on_growl_finished() -> void:
+	if is_spawned and is_growling:
+		play_random_growl()
+
+func stop_growl() -> void:
+	is_growling = false
+	if growl_audio != null:
+		growl_audio.stop()
 
 func _on_velocity_computed(safe_velocity: Vector2) -> void:
 	velocity = safe_velocity
@@ -276,6 +330,7 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 
 		if scream_audio != null:
 			scream_audio.stop()
+		stop_growl()
 
 		if catch_audio != null and catch_audio.stream != null:
 			catch_audio.play()
