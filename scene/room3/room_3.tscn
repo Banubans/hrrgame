@@ -187,6 +187,7 @@ phantom_points_container = NodePath("../SpawnPhantoms")
 phantom_speed = 100.0
 phantom_count = 4
 scream_cooldown = 30.0
+scream_sound_lead = 1.0
 slow_multiplier = 0.7
 invert_duration = 2.0
 

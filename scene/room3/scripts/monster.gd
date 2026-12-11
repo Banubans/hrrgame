@@ -20,6 +20,7 @@ extends CharacterBody2D
 @export_group("Ability: Terror Scream")
 @export var scream_range: float = 180.0
 @export var scream_cooldown: float = 7.0
+@export var scream_sound_lead: float = 1.0
 @export var slow_duration: float = 2.0
 @export var slow_multiplier: float = 0.5
 @export var invert_duration: float = 2.0
@@ -107,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	var distance = global_position.distance_to(player.global_position)
 	if scream_timer <= 0.0 and distance <= scream_range:
 		trigger_scream(player)
-		scream_timer = scream_cooldown
+		scream_timer = scream_cooldown + scream_sound_lead
 
 	if nav_agent != null:
 		nav_agent.target_position = player.global_position
@@ -244,13 +245,19 @@ func clear_phantoms() -> void:
 	active_phantoms.clear()
 
 func trigger_scream(player: Node2D) -> void:
-	var tween = create_tween()
-	tween.tween_property(self, "modulate", Color(2.0, 0.3, 0.3), 0.15)
-	tween.tween_property(self, "modulate", Color.WHITE, 0.3)
-
 	if scream_audio != null and scream_audio.stream != null:
 		scream_audio.pitch_scale = randf_range(0.94, 1.06)
 		scream_audio.play()
+
+	if scream_sound_lead > 0.0:
+		await get_tree().create_timer(scream_sound_lead).timeout
+
+	if not is_spawned or not is_instance_valid(player):
+		return
+
+	var tween = create_tween()
+	tween.tween_property(self, "modulate", Color(2.0, 0.3, 0.3), 0.15)
+	tween.tween_property(self, "modulate", Color.WHITE, 0.3)
 
 	if player.has_method("apply_fear_slow"):
 		player.apply_fear_slow(slow_multiplier, slow_duration)
