@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c7xm0wm5uau45"
+path="res://.godot/imported/ScreamAudio.mp3-a3d2d709b1f45d8d14293aab038f2032.mp3str"
+
+[deps]
+
+source_file="res://scene/room3/room3 sounds/ScreamAudio.mp3"
+dest_files=["res://.godot/imported/ScreamAudio.mp3-a3d2d709b1f45d8d14293aab038f2032.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

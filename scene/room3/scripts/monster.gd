@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var catch_audio: AudioStreamPlayer = get_node_or_null("CatchAudio")
+@onready var scream_audio: AudioStreamPlayer = get_node_or_null("ScreamAudio")
 
 @export var max_speed: float = 80.0
 @export var spawn_points_container: Node2D
@@ -50,6 +51,8 @@ func hide_monster() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	clear_phantoms()
+	if scream_audio != null:
+		scream_audio.stop()
 	if anim != null:
 		anim.stop()
 
@@ -245,6 +248,10 @@ func trigger_scream(player: Node2D) -> void:
 	tween.tween_property(self, "modulate", Color(2.0, 0.3, 0.3), 0.15)
 	tween.tween_property(self, "modulate", Color.WHITE, 0.3)
 
+	if scream_audio != null and scream_audio.stream != null:
+		scream_audio.pitch_scale = randf_range(0.94, 1.06)
+		scream_audio.play()
+
 	if player.has_method("apply_fear_slow"):
 		player.apply_fear_slow(slow_multiplier, slow_duration)
 
@@ -259,6 +266,9 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		is_spawned = false
 		set_physics_process(false)
 		clear_phantoms()
+
+		if scream_audio != null:
+			scream_audio.stop()
 
 		if catch_audio != null and catch_audio.stream != null:
 			catch_audio.play()

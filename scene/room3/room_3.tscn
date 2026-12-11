@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bqmdri8b0mk2l" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(2).png" id="10_ohf1y"]
 [ext_resource type="Texture2D" uid="uid://capoym42p5pwh" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(4)(1).png" id="11_5rw88"]
 [ext_resource type="Texture2D" uid="uid://ceqhdru6t3aa1" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(5)(1).png" id="12_5lux0"]
+[ext_resource type="AudioStream" uid="uid://c7xm0wm5uau45" path="res://scene/room3/room3 sounds/ScreamAudio.mp3" id="12_5rw88"]
 [ext_resource type="Texture2D" uid="uid://dcucu6fohkgt8" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(11)(1).png" id="13_dj1vw"]
 [ext_resource type="Script" uid="uid://c6rtcehmxh27o" path="res://scene/room3/scripts/search_zone.gd" id="13_hcybl"]
 [ext_resource type="Texture2D" uid="uid://bf054hwss77fe" path="res://scene/room3/room3 sprites/locations/изображение-Photoroom(6).png" id="14_ptd33"]
@@ -191,6 +192,9 @@ invert_duration = 2.0
 
 [node name="CatchAudio" type="AudioStreamPlayer" parent="4 handed" unique_id=2051907151]
 stream = ExtResource("7_ohf1y")
+
+[node name="ScreamAudio" type="AudioStreamPlayer" parent="4 handed" unique_id=1737862259]
+stream = ExtResource("12_5rw88")
 
 [node name="SpawnMonstr" type="Node2D" parent="." unique_id=1886643743]
 visible = false
