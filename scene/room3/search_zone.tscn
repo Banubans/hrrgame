@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b3wjqli52t0q0"]
+
+[ext_resource type="Script" uid="uid://c6rtcehmxh27o" path="res://scene/room3/search_zone.gd" id="1_wwykq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54kmt"]
+size = Vector2(47, 51)
+
+[node name="SearchZone" type="Area2D" unique_id=1281934612]
+script = ExtResource("1_wwykq")
+contains_key = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1538165133]
+position = Vector2(3, 17)
+shape = SubResource("RectangleShape2D_54kmt")
+
+[node name="HintLabel" type="Label" parent="." unique_id=688699389]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "[E] Обыскать"
